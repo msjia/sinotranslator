@@ -43,8 +43,9 @@ const App: React.FC = () => {
         const translatedText = await translateContent(nextItem.file.content);
         
         // Rate Limiting: Wait a bit to respect Gemini Free Tier limits (approx 15 RPM).
-        // This artificial delay ensures we don't start the next request too quickly.
-        await new Promise(resolve => setTimeout(resolve, 3000));
+        // The limit is 15 requests per minute, which is 1 request every 4 seconds.
+        // We use 5000ms (5s) to be safe and account for network latency and burst handling.
+        await new Promise(resolve => setTimeout(resolve, 5000));
 
         // Mark as SUCCESS
         setItems(prev => prev.map(i => 
@@ -52,7 +53,7 @@ const App: React.FC = () => {
         ));
       } catch (error: any) {
         // Even on error, wait a bit before moving to next to let quota cool down
-        await new Promise(resolve => setTimeout(resolve, 3000));
+        await new Promise(resolve => setTimeout(resolve, 5000));
 
         // Mark as ERROR
         setItems(prev => prev.map(i => 
