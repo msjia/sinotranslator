@@ -1,0 +1,5 @@
+{
+  "name": "SinoTranslatr AI",
+  "description": "A professional tool to upload text files and translate Chinese content to English using Gemini AI, preserving formatting and context.",
+  "requestFramePermissions": []
+}
